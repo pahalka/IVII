@@ -78,6 +78,7 @@ export const EventsProvider = ({ children }) => {
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify(event),
+            credentials: 'same-origin',
         });
 
         if (!response.ok) {
@@ -100,6 +101,7 @@ export const EventsProvider = ({ children }) => {
     const removeEvent = useCallback(async (id) => {
         const response = await fetch(`/api/events/${id}`, {
             method: 'DELETE',
+            credentials: 'same-origin',
         });
 
         if (!response.ok) {

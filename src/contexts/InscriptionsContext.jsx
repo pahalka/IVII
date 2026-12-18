@@ -72,6 +72,7 @@ export const InscriptionsProvider = ({ children }) => {
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify(inscription),
+            credentials: 'same-origin',
         });
 
         if (!response.ok) {
@@ -92,6 +93,7 @@ export const InscriptionsProvider = ({ children }) => {
     const removeInscription = useCallback(async (id) => {
         const response = await fetch(`/api/inscriptions/${id}`, {
             method: 'DELETE',
+            credentials: 'same-origin',
         });
 
         if (!response.ok) {

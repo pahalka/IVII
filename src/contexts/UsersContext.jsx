@@ -42,7 +42,7 @@ export const UsersProvider = ({ children }) => {
             try {
                 setIsLoading(true);
                 setError(null);
-                const response = await fetch('/api/users', { signal: controller.signal });
+                const response = await fetch('/api/users', { signal: controller.signal, credentials: 'same-origin' });
                 if (response.status === 401) {
                     if (!controller.signal.aborted) {
                         setUsers([]);
