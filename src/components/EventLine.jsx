@@ -116,7 +116,7 @@ export default function EventLine({ id }) {
                     <span className="text-gray-900 font-medium truncate">{event.title}</span>
                     {/* Date formatée en français (ex: "15 janv. 2025 à 14:00") */}
                     <span className="text-gray-500 text-xs whitespace-nowrap">
-                        {format(new Date(`${event.date} ${event.time}`), "d MMM yyyy 'в' HH:mm", { locale: ru })}
+                        {format(new Date(`${event.date}T${event.time}`), "d MMM yyyy 'в' HH:mm", { locale: ru })}
                     </span>
                 </div>
 
